@@ -15,6 +15,7 @@
   <url><loc>https://kcorehypervisor.com/roadmap.html</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://kcorehypervisor.com/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kcorehypervisor.com/blog.html</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://kcorehypervisor.com/blog/bare-metal-platform-how-we-test.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://kcorehypervisor.com/blog/vcsp-exit-before-march-2027.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kcorehypervisor.com/blog/windows-guests-without-vmware.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kcorehypervisor.com/blog/live-migration-without-vsphere-ha.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
