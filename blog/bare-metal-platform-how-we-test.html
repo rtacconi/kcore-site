@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="kcore started as a Proxmox and VMware replacement. It is now a bare-metal platform for VMs, containers, Kubernetes, ClickHouse, and PostgreSQL, with Redfish and IPMI provisioning and a controller checked by proptest, Kani, and TLA+.">
+    <title>From a Proxmox replacement to a bare-metal platform - kcore hypervisor</title>
+    <link rel="canonical" href="https://kcorehypervisor.com/blog/bare-metal-platform-how-we-test.html">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="kcore hypervisor">
+    <meta property="og:title" content="From a Proxmox replacement to a bare-metal platform">
+    <meta property="og:description" content="VMs, containers, Kubernetes, ClickHouse, and PostgreSQL on owned hardware. How the controller is provisioned, replicated, and tested.">
+    <meta property="og:url" content="https://kcorehypervisor.com/blog/bare-metal-platform-how-we-test.html">
+    <meta property="og:image" content="https://raw.githubusercontent.com/kcorehypervisor/kcore/main/assets/kcore-logo.png">
+    <meta property="og:image:alt" content="kcore hypervisor logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/kcorehypervisor/kcore/main/assets/kcore-logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/code-color.css">
+    <style>
+        .post-hero {
+            padding: 8rem 0 4rem;
+            margin-top: 60px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+        .post-hero h1 {
+            margin-bottom: 1rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .post-meta {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .post-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 3rem 1rem 5rem;
+        }
+        .post-content h2 {
+            margin-top: 2.4rem;
+            margin-bottom: 0.8rem;
+        }
+        .post-content h3 {
+            margin-top: 1.6rem;
+            margin-bottom: 0.6rem;
+        }
+        .post-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            font-size: 1.03rem;
+        }
+        .post-content ul, .post-content ol {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            padding-left: 1.4rem;
+        }
+        .post-content li { margin-bottom: 0.45rem; }
+        .post-content a { color: var(--accent-primary); }
+        .post-content code {
+            background: var(--bg-card);
+            border: 1px solid var(--border-primary);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.9em;
+        }
+        .post-content pre {
+            background: var(--bg-card);
+            border: 1px solid var(--border-primary);
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            overflow-x: auto;
+            margin-bottom: 1.2rem;
+        }
+        .post-content pre code {
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .back-link {
+            display: inline-block;
+            color: var(--accent-primary);
+            text-decoration: none;
+            margin-bottom: 1.5rem;
+        }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="../index.html" style="color: inherit; text-decoration: none;">
+                    <span class="logo">kcore</span>
+                    <span class="logo-tag">hypervisor</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../features.html" data-i18n="nav.features">Features</a></li>
+                <li><a href="../products.html" data-i18n="nav.products">Products</a></li>
+                <li><a href="../pricing.html" data-i18n="nav.pricing">Pricing</a></li>
+                <li><a href="../docs.html" data-i18n="nav.docs">Docs</a></li>
+                <li><a href="../roadmap.html" data-i18n="nav.roadmap">Roadmap</a></li>
+                <li><a href="../blog.html" data-i18n="footer.blog">Blog</a></li>
+                <li><a href="../index.html#get-started" class="btn-primary" data-i18n="nav.getStarted">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="post-hero">
+        <div class="container">
+            <h1>From a Proxmox replacement to a bare-metal platform</h1>
+            <p class="post-meta">3 December 2026</p>
+        </div>
+    </section>
+
+    <article class="post-content">
+        <a href="../blog.html" class="back-link">← Back to blog</a>
+
+        <p>
+            kcore started as a hypervisor. The job was the one Proxmox and VMware already do: run virtual machines on hardware you own, with an API in front of it. Declare a guest, apply it, and have the host converge. That path is still there. Cloud Hypervisor runs the guests. A shared Ceph RBD image is how a VM moves between hosts.
+        </p>
+        <p>
+            The product moved under the guest. kcoreOS is the host, a NixOS system the controller installs and keeps. The same control plane that places a VM also brings the server up from the BMC, and it declares the services that run on the metal itself: OCI containers, a Kubernetes cluster, a ClickHouse cluster, and a PostgreSQL cluster. Those are host services on kcoreOS.
+        </p>
+        <p>
+            We are in the process of deploying this into production at a company whose private cloud still runs on Proxmox. That cutover is not finished. The rest of this post is what the platform actually does today, and how we test the controller before it is asked to hold someone else's estate.
+        </p>
+
+        <h2>What runs on the metal</h2>
+        <p>
+            One apply path covers the workloads. <code>kctl</code>, a YAML manifest, and the Terraform provider talk to the same controller API. A field the API accepts has to be expressible in all three. Where that is still incomplete, the docs say so. <code>PostgresqlCluster</code> is one of those gaps: <code>kctl</code> and YAML apply it, and there is no Terraform resource for the cluster yet. Single-node PostgreSQL has one.
+        </p>
+        <ul>
+            <li><strong>Virtual machines.</strong> Cloud Hypervisor. Disks on the node (filesystem, LVM, ZFS) or on Ceph RBD. Live migration uses the shared RBD image. A failed host update boots the previous NixOS generation.</li>
+            <li><strong>Containers.</strong> OCI images through nerdctl, or Docker if that is what the node has. A container stays on the node you created it on, next to the VMs. Scheduling across nodes is a Kubernetes cluster. The runtime is a CLI wrapper, so this is early container support, with create, start, stop, inspect, and delete.</li>
+            <li><strong>Kubernetes.</strong> The cluster runs on kcoreOS. Cilium for the network, keepalived for an API VIP, volumes on LVM or ZFS. Day-2 includes dual-CA rotation, etcd backups, and CSI snapshots. See the <a href="../docs/user/kubernetes.html">Kubernetes guide</a>.</li>
+            <li><strong>PostgreSQL.</strong> <code>kind: PostgreSQL</code> is one database on one node, from the NixOS package. <code>kind: PostgresqlCluster</code> is Patroni: a primary, streaming standbys, and etcd voters, also on kcoreOS. The controller plans create, update, upgrade, and switchover. A host update waits for a safe Patroni switchover before it reboots that node. The rollout planner is a pure function. Before every step it re-reads who the leader is, because Patroni can fail over in the middle of the operation.</li>
+            <li><strong>ClickHouse.</strong> <code>kind: ClickhouseCluster</code> declares shards, replicas, and a ClickHouse Keeper ensemble on kcoreOS. <code>kctl clickhouse</code> plans, applies, scales, replaces a replica, upgrades, and deletes. A rolling change leaves one healthy replica of each shard up, and it leaves Keeper quorum intact. The dashboard and the MCP server cover the same resource.</li>
+        </ul>
+        <p>
+            Slurm is the same shape for batch jobs: declared on the hosts, compute nodes left to <code>slurmd</code>. MySQL is the same shape and is not built yet.
+        </p>
+
+        <h2>From a powered-off server to an approved node</h2>
+        <p>
+            A single lab machine still starts from the evaluation ISO. A rack does not. <a href="../provisioning.html">kcore Provisioning</a> is a separate controller. It speaks gRPC on port 9091, keeps its own SQLite database, and hands a finished node to the cluster. Running nodes do not call it again after install. The operator guide is <a href="../docs/user/provisioning.html">kcore Provisioning</a>. The lab dashboard write-up is <a href="kcore-provisioning-fleet.html">Manage a server fleet with kcore-provisioning</a>.
+        </p>
+        <p>The sequence for one server:</p>
+        <ol>
+            <li><strong>Register the image.</strong> The controller downloads a kcoreOS image, checks the SHA-256, and marks it verified. An unverified image cannot be a boot target. Downloads are capped at 50&nbsp;GB.</li>
+            <li><strong>Discover the machine from the BMC.</strong> Redfish returns CPU, memory, drives, NICs, serial number, and BMC firmware. The inventory key is the serial (on a Dell, the service tag) or any NIC MAC, so the MAC does not have to be typed in first.</li>
+            <li><strong>Check the disks.</strong> <code>kcore-disk-verify</code> runs inside the netboot image. It writes each drive, power-cycles, and reads the data back. Each drive gets a verdict. An optional wipe runs only after every drive has verified. A failed drive stops the run.</li>
+            <li><strong>Apply a machine profile.</strong> BIOS attributes, RAID volumes, and non-RAID mode. The plan compares the profile with what the BMC currently reports and lists only the differences. Applying the same profile twice changes nothing the second time. BIOS, RAID, and virtual media go through Dell iDRAC. Virtual media needs an iDRAC Enterprise or Datacenter licence.</li>
+            <li><strong>Set the boot target and power it on.</strong> The boot path is UEFI HTTP boot. There is no TFTP step. The BMC is told where to fetch the loader. The machine requests its own GRUB config by serial or MAC, then pulls the kernel and initrd of the verified image. The artifact server is HTTPS on 8443, plus a plain HTTP listener for firmware and BMCs that cannot do TLS. That listener belongs on an isolated VLAN: anyone on the provisioning network can read a boot config.</li>
+            <li><strong>Install and approve.</strong> The machine boots kcoreOS. <code>kctl node install</code> writes kcore to the disk. An operator approves the node with <code>kctl node approve</code> or in the dashboard. From there it is an ordinary cluster member.</li>
+        </ol>
+        <p>
+            Power is on, off, reset, and a one-time boot override over Redfish. IPMI covers BMCs that do not speak Redfish. A machine with no BMC at all, such as a ThinkCentre in our lab, gets a Wake-on-LAN packet to the stored MAC. DHCP and DNS for the networks the provisioner owns come from Kea and PowerDNS. Reservations reach Kea only after an explicit Apply.
+        </p>
+        <p>
+            Calls that destroy data require <code>confirm: true</code>: RAID configuration, BIOS attribute writes, and a disk check that includes a wipe. BMC credentials come from the controller environment. They are not stored on the machine record. The API authenticates with mTLS client certificates, falls back to a bearer token, checks roles, and writes an audit log. The same RPCs are tools on the MCP server. A call that changes a machine asks for approval before it runs.
+        </p>
+        <p>
+            The boot path is tested end to end on Dell PowerEdge T140 with iDRAC 9. Other Redfish BMCs get discovery, power, and boot control. The provisioner installs kcoreOS only. It does not update firmware, and the provisioning plane itself is one controller and one SQLite database.
+        </p>
+        <p>A virtual-media boot, once the machine and image already exist:</p>
+        <pre><code>grpcurl -plaintext -d '{"machine_id":"rack1-07","image_id":"kcoreos-0.7.0","boot_once":true,"restart":true}' \
+  localhost:9091 kcore.provisioning.Provisioning/MountVirtualMedia</code></pre>
+
+        <h2>The controller is a distributed system</h2>
+        <p>
+            Each controller keeps its own SQLite database. Peers replicate by shipping mutation events. They do not share a disk. A controller's identity is the CN of its TLS certificate, <code>kcore-controller-{host}</code>, minted at install. The cluster CA is the trust root. There is no join token.
+        </p>
+        <p>
+            A second controller is installed with <code>--run-controller</code> and the address of the first. After it boots, its poller connects with mTLS, pulls <code>GetReplicationEvents</code>, and acknowledges with <code>AckReplicationEvents</code>. The first controller learns the second from that acknowledgement, stores it in <code>controller_peers</code>, and starts polling back. Replication is then bidirectional. Node agents and <code>kctl</code> keep an ordered list of controllers and move to the next one when the current one is unreachable. Resources carry a <code>dc_id</code>. If you omit it, the value is <code>DC1</code>.
+        </p>
+        <p>Two paths keep the databases in step:</p>
+        <ul>
+            <li><strong>Realtime.</strong> An RPC mutates the local database, appends an event to <code>replication_outbox</code>, and sends it to peers. The peer validates the envelope, dedupes on <code>opId</code>, merges, and persists.</li>
+            <li><strong>Anti-entropy.</strong> A background poller compares frontiers with each peer and pulls the missing range. If compaction has dropped that range, it asks for a snapshot of that scope and then re-checks referential integrity. CRDT merge rules do not help if the event never arrived.</li>
+        </ul>
+        <p>Merge rules depend on the kind of data:</p>
+        <ul>
+            <li><strong>Runtime observations</strong> are last-writer-wins registers: heartbeats, readiness, VM runtime state, a discovered IP. The field is the latest observation, and it changes constantly.</li>
+            <li><strong>Desired state</strong> is an OR-map of multi-value registers: VM spec, network spec, labels, SSH key associations. Two operators editing the same object at the same time should both still be visible. Silent overwrite is the bug.</li>
+            <li><strong>Deletes</strong> are tombstones with causal metadata. Garbage collection waits until every known peer has observed the tombstone frontier.</li>
+        </ul>
+        <p>
+            A partition can leave two controllers with different views until they exchange events. Each controller keeps accepting writes on its own SQLite database, and peers converge when the partition heals. The model does not promise linearizability of every write across every controller. The scheduler still re-checks, at commit time, that the node exists, is approved, and has capacity. Conflicting desired placement is surfaced and blocks an unsafe apply.
+        </p>
+        <p>
+            That limit is concrete for PostgreSQL. Fencing a VM is an RBD blocklist before the guest moves. A wrong Patroni promotion is two primaries, and the second timeline is lost when they meet again. The cluster engine therefore re-reads the live leader before each step, and only one actor holds the failover lease. Two controllers must not each decide to promote.
+        </p>
+        <p>
+            Earlier write-up of the choice against Raft: <a href="crdt-replication.html">Why we chose CRDTs over Raft for multi-DC replication</a>.
+        </p>
+
+        <h2>Conflict resolution without an operator in the loop</h2>
+        <p>
+            Every replicated mutation is an envelope: <code>opId</code>, <code>controllerId</code>, <code>dcId</code>, <code>logicalTsUnixMs</code>, event type, resource key, and a few policy fields (<code>policyPriority</code>, <code>intentEpoch</code>, <code>validity</code>, <code>safetyClass</code>). Receivers dedupe on <code>opId</code> in <code>replication_received_ops</code>.
+        </p>
+        <p>
+            Two events for the same resource key are ordered by a total rank. Every controller computes the same winner:
+        </p>
+        <ol>
+            <li><code>validity</code> — valid beats invalid</li>
+            <li><code>safetyClass</code> — safe, then risky, then unsafe</li>
+            <li><code>policyPriority</code> — higher wins</li>
+            <li><code>intentEpoch</code> — higher wins</li>
+            <li><code>logicalTsUnixMs</code> — higher wins</li>
+            <li><code>controllerId</code> — string tiebreak</li>
+            <li><code>opId</code> — string tiebreak</li>
+        </ol>
+        <p>
+            The winner is written to <code>replication_resource_heads</code>. A head materializer projects that head into the domain tables (nodes, VMs, networks, security groups, SSH keys) and records how far it got in <code>replication_materialized_heads</code>, so a replay does not apply the same head twice.
+        </p>
+        <p>
+            The loser reaches a terminal state on its own. <code>auto_accepted</code> is the winner. <code>auto_rejected</code> is an invalid or simply losing safe intent. <code>auto_compensated</code> is an unsafe loser: the apply path inserts a row in <code>replication_compensation_jobs</code> with the loser event and a payload snapshot, and a background executor runs an idempotent correction before it marks the conflict resolved. Equal-timestamp cross-controller contenders are also logged in <code>replication_conflicts</code>. <code>GetReplicationStatus</code> reports <code>unresolved_conflicts</code>.
+        </p>
+        <p>
+            VM create has an extra gate. A reservation checks that the target node is approved, ready, and has capacity before the intent is persisted. A failure is classified as retryable or not, with a bounded retry budget. A background executor promotes <code>failed_retryable</code> rows to <code>reserved</code> when the node recovers, or escalates them to <code>retry_exhausted</code>. The status RPC reports that count separately from conflicts still in progress.
+        </p>
+        <p>
+            Operators inspect this. They do not routinely merge it by hand. <code>kctl get conflicts</code> lists the audit rows. <code>kctl get replication-status --require-healthy</code> is the scripted gate. The verdict we watch is <code>zero_manual_slo_healthy</code>. It goes false when compensation jobs are pending or failed, materialization is behind, an unresolved conflict is too old, or a reservation has failed. After adding a controller, the check is: both controllers list the same approved nodes, and that flag is true on each of them.
+        </p>
+
+        <h2>How this is tested</h2>
+        <p>
+            Rust already removes a class of bugs on every build: data races, use-after-free, null dereference, buffer overrun. The controller, the node agent, and <code>kctl</code> are safe Rust. That says nothing about a bad Nix string, a VM row whose node does not exist, or two controllers applying the same event in different orders. Those get four more layers. All four run in CI.
+        </p>
+
+        <h3>Example tests, then generated tests</h3>
+        <p>
+            Ordinary tests are scenarios. <code>cargo test -p kcore-controller replication::tests</code> covers merge, materialization, reservations, and trace export. Admin RPC tests cover monotonic acknowledgements. A heartbeat test checks that a node heartbeat appends an inventory snapshot to the outbox when replication is configured. NixOS VM tests boot a host and exercise the modules. These tell us one path worked.
+        </p>
+        <p>
+            <a href="https://github.com/proptest-rs/proptest">proptest</a> generates inputs and checks a property. It runs inside <code>cargo test</code>. It can miss a bug. It finds inputs nobody writes by hand.
+        </p>
+        <ul>
+            <li><strong>Nix generation.</strong> The controller emits Nix that <code>nixos-rebuild switch</code> evaluates as root. For any input string, <code>nix_escape</code> must not leave a raw <code>${</code>, a raw quote, or a raw backslash that would break out of the string. <code>sanitize_nix_attr_key</code> must emit only <code>[A-Za-z0-9_-]</code>. A VM name or an image path that contains <code>"; malicious-code "</code> must stay inside a Nix string literal.</li>
+            <li><strong>Controller SQLite.</strong> About 256 randomised cases per property, on an in-memory database. A node round-trips through upsert and get. Two upserts of the same id leave one row. A second upsert with a new address updates that row in place. Inserting a VM whose <code>node_id</code> is missing fails, which depends on <code>PRAGMA foreign_keys=ON</code>. After delete, the VM is gone from get, from placement lookup, and from list. Two identical heartbeats match in every column except <code>last_heartbeat</code>.</li>
+            <li><strong>PostgreSQL rollout.</strong> The planner is pure. A property over clusters of 1 to 5 members checks the rollout invariants, including that a step marked <code>@leader</code> is resolved from the leader observed at execution time.</li>
+            <li>The same style covers the RBAC matrix, certificate rotation, storage export paths, node registration, and Slurm rendering.</li>
+        </ul>
+        <p>
+            Longer version, focused on why these two tools sit next to each other: <a href="proptest-and-kani.html">Why we use proptest and Kani</a>.
+        </p>
+
+        <h3>Kani, on a crate small enough to prove</h3>
+        <p>
+            <a href="https://github.com/model-checking/kani">Kani</a> is Amazon's bounded model checker for Rust. It compiles to CBMC and explores every input inside a bound, so a passing harness is a proof for that bound. A passing proptest run is a few thousand samples.
+        </p>
+        <p>
+            The proofs live in <code>kcore-sanitize</code>, a crate with no dependencies outside <code>std</code>. Pointing Kani at the controller pulls SQLite, rustls, and tonic, and the translation alone takes long enough that the proof never becomes the expensive part. The harnesses are byte loops: <code>..</code> path checks, and acceptance of a path implying the path is actually safe (non-empty, no NUL, no <code>..</code> segment). String builders and parsers are proptest. CBMC either fails to finish on them or has to be cut down to a length so small the proof is meaningless.
+        </p>
+        <p>
+            The path harnesses take every 4-byte ASCII input. That is on the order of 4 billion states, and it finishes in seconds because the implementation is a flat byte scan. CI runs <code>cargo kani -p kcore-sanitize</code> from <code>.github/workflows/formal-checks.yml</code> on every pull request. The harness set stays this small on purpose. These proofs cover the sanitizer. Controller state is the next section.
+        </p>
+
+        <h3>TLA+ for controller state</h3>
+        <p>
+            The replication protocol is specified in TLA+ and checked with TLC, separate from the Rust. TLC explores interleavings: retries, reordering, a peer that is down, a partition that heals. Three product models live in <code>specs/tla/</code> and run under <code>make test-tla</code>:
+        </p>
+        <ul>
+            <li><code>ControllerNodeReconcile.tla</code> — the controller and the node agent. Desired config versus applied config, node status (<code>unknown</code>, <code>ready</code>, <code>rebuilding</code>, <code>unreachable</code>), and a node that dies in the middle of <code>nixos-rebuild</code> and returns with the previous generation. Safety: a reachable node converges, a node does not apply a config for a deleted VM, two applies to the same node are serialized. Liveness, under fairness: reconciliation resumes after a node recovers, and a controller crash does not orphan a VM whose desired state is already in SQLite.</li>
+            <li><code>ControllerReplication.tla</code> — one datacenter. Outbox, delivery, apply, resource heads, frontiers, conflicts. Invariants: one deterministic winner, no double-apply, and every conflict reaches an automatic terminal state.</li>
+            <li><code>CrossDcReplication.tla</code> — intra-DC replication versus the slower cross-DC anti-entropy. Convergence after a partition and rejoin, and no double-apply across DCs. A local TLC run of this model explored 206,280 distinct states out of 3,941,400 generated states, and reported no error.</li>
+        </ul>
+        <p>
+            A further set under <code>specs/tla/model/</code> covers the compensation executor, replication reservations, and a second reconcile and disk-layout model. <code>make test-tla</code> checks those too.
+        </p>
+        <p>
+            TLC checks the specification. The Rust is checked against that specification by a trace gate, <code>make test-tla-trace</code>. A controller test, <code>replication::tests::export_replication_trace_fixture</code>, writes a trace that includes <code>reservation_status</code> and <code>compensation_status</code>, and it processes one compensation job during export so the trace contains both <code>queued</code> and <code>completed</code>. <code>scripts/test-replication-trace.sh</code> compares the trace with the model's winner rule and its automatic terminal states. The suite includes a fixture that must pass and a fixture that must fail, so a checker that starts accepting bad traces fails the build. CI requires both the TLC run and the trace run.
+        </p>
+        <p>
+            <code>bash ./scripts/soak-replication.sh</code> repeats that set. The default is five iterations. It is a soak of the test suite, which catches a flaky checker. It is not a substitute for a cluster that has been partitioned on purpose.
+        </p>
+        <p>
+            The earlier, shorter version of this is <a href="testing-replication-with-tlaplus.html">How we test replication with TLA+</a>.
+        </p>
+
+        <h3>What we leave to integration tests</h3>
+        <p>
+            Most of the tree is I/O: gRPC handlers, files, <code>nixos-rebuild</code>, the HTTP client that talks to Cloud Hypervisor's socket. Kani and TLA+ do not see those processes. The bugs there show up in the NixOS VM tests and in the controller tests that drive a real SQLite database. Parsing with serde, and flag handling in <code>kctl</code>, sit in the same bucket.
+        </p>
+
+        <h2>The Proxmox estate</h2>
+        <p>
+            A company that runs its private cloud on Proxmox is working through a production deployment of kcore. The work is in progress. Their guests, storage, and operating habits are still Proxmox. Moving them means an inventory, a decision per disk, and a cutover window their operators will accept. <code>kcore-migrate</code> inventories a Proxmox cluster and converts exported disks. It does not perform the cutover.
+        </p>
+        <p>
+            Proxmox already has an API and a UI. The reason to leave it, for this deployment, is the operating model on this page: the server is provisioned from the BMC, the host and the data services are one declarative apply, and the control plane is replicated across controllers and across datacenters with the checks above in front of every merge. That is the system we are putting into production. It is not in production yet.
+        </p>
+
+        <h2>Where to read the rest</h2>
+        <ul>
+            <li><a href="why-i-built-kcore.html">Why I built kcore</a> — the original hypervisor reasons.</li>
+            <li><a href="../docs/user/provisioning.html">Provisioning</a> — Redfish, IPMI, HTTP boot, disk checks.</li>
+            <li><a href="../docs/user/containers.html">Containers</a>, <a href="../docs/user/kubernetes.html">Kubernetes</a>, <a href="../docs/user/postgresql.html">PostgreSQL</a>.</li>
+            <li><a href="../roadmap.html">Roadmap</a> — what is shipped, including ClickHouse on kcoreOS, and what is still planned.</li>
+            <li><a href="crdt-replication.html">CRDTs</a>, <a href="testing-replication-with-tlaplus.html">TLA+</a>, <a href="proptest-and-kani.html">proptest and Kani</a>.</li>
+        </ul>
+        <p>
+            Questions: <a href="mailto:team@tacconiconsulting.com">team@tacconiconsulting.com</a>.
+        </p>
+    </article>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>kcore</h4>
+                    <p data-i18n="footer.tagline">Declarative virtualization for edge and datacenters</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer.product">Product</h4>
+                    <ul>
+                        <li><a href="../features.html" data-i18n="nav.features">Features</a></li>
+                        <li><a href="../pricing.html" data-i18n="nav.pricing">Pricing</a></li>
+                        <li><a href="../roadmap.html">Roadmap</a></li>
+                        <li><a href="../products.html">Products</a></li>
+                        <li><a href="../vault.html">kcore Vault</a></li>
+                        <li><a href="../provisioning.html">kcore Provisioning</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer.resources">Resources</h4>
+                    <ul>
+                        <li><a href="../docs.html" data-i18n="footer.documentation">Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer.company">Company</h4>
+                    <ul>
+                        <li><a href="../about.html" data-i18n="footer.about">About</a></li>
+                        <li><a href="../blog.html" data-i18n="footer.blog">Blog</a></li>
+                        <li><a href="https://github.com/kcorehypervisor/kcore">GitHub</a></li>
+                        <li><a href="../partners.html" data-i18n="footer.partners">Partners</a></li>
+                        <li><a href="../trademark.html" data-i18n="footer.trademark">Trademark</a></li>
+                        <li><a href="mailto:team@tacconiconsulting.com" data-i18n="footer.contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Tacconi Consulting Ltd. Registered in England and Wales #16750820.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/i18n.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/code-color.js"></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bd37d513ccf45fbac6c3f92fa8f3348"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
