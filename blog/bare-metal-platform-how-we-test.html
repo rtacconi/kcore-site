@@ -169,9 +169,11 @@
         <p>
             The boot path is tested end to end on Dell PowerEdge T140 with iDRAC 9. Other Redfish BMCs get discovery, power, and boot control. The provisioner installs kcoreOS only. It does not update firmware, and the provisioning plane itself is one controller and one SQLite database.
         </p>
-        <p>A virtual-media boot, once the machine and image already exist:</p>
-        <pre><code>grpcurl -plaintext -d '{"machine_id":"rack1-07","image_id":"kcoreos-0.7.0","boot_once":true,"restart":true}' \
-  localhost:9091 kcore.provisioning.Provisioning/MountVirtualMedia</code></pre>
+        <p>A virtual-media boot, once the machine and image already exist. <code>bootOnce</code> uses that virtual CD for the next start only, and <code>restart</code> power-cycles the machine after the mount:</p>
+        <pre><code>machine: rack1-07
+image: kcoreos-0.7.0
+bootOnce: true
+restart: true</code></pre>
 
         <h2>The controller is a distributed system</h2>
         <p>
