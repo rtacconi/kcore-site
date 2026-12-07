@@ -177,13 +177,16 @@
     <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <p class="hero-secondary-link"><a href="docs/user/whats-new-0-7-0.html">kcore 0.7.0: canary updates, automatic revert, vGPU</a></p>
+                <figure class="hero-inception">
+                    <a href="blog/nvidia-inception-vgpu-slurm.html"><img src="assets/nvidia-inception-program.png" alt="NVIDIA Inception Program logo" data-i18n-alt="bp.inc.alt1" width="850" height="310"></a>
+                </figure>
+                <p class="hero-secondary-link"><a href="docs/user/whats-new-0-9-1.html">kcore 0.9.1: Caddy, Coraza, Slurm, PostgreSQL clusters</a></p>
                 <h1 class="hero-title">
                     A hypervisor for<br>
                     <span class="gradient-text">real infrastructure</span>
                 </h1>
                 <p class="hero-subtitle">
-                    VMs, containers, and Kubernetes on one immutable NixOS base. HA with fenced failover, live migration, Ceph storage, and updates that try one node first and put it back if it fails. Run it from a dashboard, <code>kctl</code>, Terraform, or an AI agent that asks before it acts.
+                    VMs, containers, and Kubernetes on one immutable NixOS base. Caddy serves HTTPS, a Coraza firewall, and load balancing. Slurm, PostgreSQL, and mail run on the hosts. HA with fenced failover, live migration, Ceph storage, and updates that try one node first and put it back if it fails.
                 </p>
                 <div class="hero-buttons">
                     <a href="https://github.com/kcorehypervisor/kcore/releases" class="btn btn-primary">Download the ISO</a>
@@ -222,11 +225,11 @@
                 </article>
                 <article class="audience-card">
                     <h3>GPU and AI work</h3>
-                    <p>Whole-GPU passthrough, NVIDIA vGPU slices, and Slurm clusters as host services. A model can drive the cluster through MCP.</p>
+                    <p>Whole-GPU passthrough, <a href="docs/user/vgpu.html">NVIDIA vGPU slices</a>, and <a href="docs/user/slurm.html">Slurm</a> on the hosts. A model can drive the cluster through MCP.</p>
                 </article>
                 <article class="audience-card">
                     <h3>Kubernetes and databases</h3>
-                    <p>Kubernetes clusters on kcore nodes with Cilium and local or Ceph storage. A PostgreSQL database is one manifest.</p>
+                    <p>Kubernetes on kcore nodes with Cilium. <a href="docs/user/postgresql.html">PostgreSQL</a> on one node, or a <a href="docs/user/postgresql-cluster.html">Patroni cluster</a> with its own writer VIP. <a href="docs/user/ingress.html">Caddy</a> publishes them with HTTPS, a Coraza firewall, and load balancing.</p>
                 </article>
                 <article class="audience-card">
                     <h3>Sites that have to prove things</h3>
@@ -241,15 +244,57 @@
         <div class="container">
             <div class="section-header">
                 <h2>What is in the box</h2>
-                <p>Everything here ships in 0.7.0. Limits are listed further down.</p>
+                <p>This is 0.9.1. Limits are listed further down.</p>
             </div>
             <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>Caddy and HTTPS</h3>
+                    <p>Caddy is the ingress. Certificates come from ACME HTTP-01 and TLS-ALPN-01, or DNS-01 on Cloudflare, Route 53, and RFC 2136. <a href="docs/user/ingress.html">Ingress docs</a>.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                    </div>
+                    <h3>Application firewall</h3>
+                    <p>Coraza runs inside that Caddy process with the OWASP CRS. A route starts in detect. Switch it to block when the log is clean. <a href="docs/user/ingress.html">WAF docs</a>.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>
+                    </div>
+                    <h3>Load balancing</h3>
+                    <p>A route sends traffic to VMs, an external address, or a Kubernetes Service. Policies are round robin, least connections, IP hash, cookie, and first. Two nodes can hold one VIP. <a href="docs/user/ingress.html">Load balancing docs</a>.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+                    </div>
+                    <h3>Slurm</h3>
+                    <p>Controller, login, and compute are host services. Compute nodes are cordoned. The default storage exports <code>/home</code> and <code>/scratch</code> over NFS. <a href="docs/user/slurm.html">Slurm docs</a>.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v6c0 1.7 4 3 9 3s9-1.3 9-3V5"></path><path d="M3 11v6c0 1.7 4 3 9 3s9-1.3 9-3v-6"></path></svg>
+                    </div>
+                    <h3>PostgreSQL</h3>
+                    <p>One database on one node, or a Patroni cluster with its own etcd and a writer VIP. Failover does not wait for the controller. <a href="docs/user/postgresql-cluster.html">PostgreSQL cluster docs</a>.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="M4 8l8 6 8-6"></path></svg>
+                    </div>
+                    <h3>Mail</h3>
+                    <p>Stalwart on the node: SMTP, submission, IMAP, and JMAP, with nginx and Let's Encrypt. It is a NixOS module on the host. <a href="docs/user/mail.html">Mail docs</a>.</p>
+                </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
                     </div>
                     <h3>Updates that roll back</h3>
-                    <p><code>kctl update version set v0.7.0</code> updates one canary node, compares it with the rest, then moves on one node at a time. A node that fails its health check boots the previous generation.</p>
+                    <p><code>kctl update version set v0.9.1</code> updates one canary node, compares it with the rest, then moves on one node at a time. A node that fails its health check boots the previous generation.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">

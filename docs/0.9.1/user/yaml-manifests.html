@@ -62,6 +62,7 @@
                 <li><a href="whats-new-0-8-3.html">What&rsquo;s new in 0.8.3</a></li>
                 <li><a href="whats-new-0-8-2.html">What&rsquo;s new in 0.8.2</a></li>
                 <li><a href="installation.html" data-i18n="docs.nav.installation">Installation</a></li>
+<li><a href="whats-new-0-9-1.html" data-i18n="docs.nav.whatsnew091">What's new in 0.9.1</a></li>
                 <li><a href="first-cluster.html" data-i18n="docs.nav.firstcluster">First cluster</a></li>
                 <li><a href="add-node.html" data-i18n="docs.nav.addnode">Add a node</a></li>
                 <li><a href="cluster-and-node-upgrades.html" data-i18n="docs.nav.upgrades">Host &amp; kcore upgrades</a></li>
@@ -79,16 +80,20 @@
                 <li><a href="vm-migration.html" data-i18n="docs.nav.vmmigration">VM migration</a></li>
                 <li><a href="import.html" data-i18n="docs.nav.import">Import from VMware or Proxmox</a></li>
                 <li><a href="gpu-passthrough.html" data-i18n="docs.nav.gpu">GPU passthrough</a></li>
+<li><a href="vgpu.html" data-i18n="docs.nav.vgpu">vGPU</a></li>
             </ul></div>
             <div class="docs-nav-section"><h4 data-i18n="docs.nav.containers">Containers</h4><ul>
                 <li><a href="containers.html" data-i18n="docs.nav.containerlifecycle">Container lifecycle</a></li>
             </ul></div>
             <div class="docs-nav-section"><h4 data-i18n="docs.nav.databases">Databases</h4><ul>
                 <li><a href="postgresql.html" data-i18n="docs.nav.postgresql">PostgreSQL</a></li>
+<li><a href="postgresql-cluster.html" data-i18n="docs.nav.pgcluster">PostgreSQL cluster</a></li>
             </ul></div>
             <div class="docs-nav-section"><h4 data-i18n="docs.nav.networking">Networking</h4><ul>
                 <li><a href="networks.html" data-i18n="docs.nav.networks">Networks</a></li>
                 <li><a href="overlay-vxlan.html" data-i18n="docs.nav.vxlanoverlay">VXLAN overlay</a></li>
+<li><a href="ingress.html" data-i18n="docs.nav.ingress">Ingress, WAF, and load balancing</a></li>
+<li><a href="mail.html" data-i18n="docs.nav.mail">Mail server</a></li>
             </ul></div>
             <div class="docs-nav-section"><h4 data-i18n="docs.nav.storage">Storage</h4><ul>
                 <li><a href="storage.html" data-i18n="docs.nav.storagebackends">Storage backends</a></li>
@@ -106,6 +111,7 @@
             </ul></div>
             <div class="docs-nav-section"><h4 data-i18n="docs.nav.kubernetes">Kubernetes</h4><ul>
                 <li><a href="kubernetes.html" data-i18n="docs.nav.k8s">Clusters</a></li>
+<li><a href="slurm.html" data-i18n="docs.nav.slurm">Slurm</a></li>
                 </ul></div>
             <div class="docs-nav-section"><h4>Paid products</h4><ul>
                 <li><a href="vault.html">kcore Vault</a></li>
@@ -865,13 +871,13 @@ data "kcore_vm" "web" {
             </div>
             
             <h2 id="slurmcluster">SlurmCluster</h2>
-            <p>Declare a Slurm cluster on kcoreOS with <code>kind: SlurmCluster</code>. Apply with <code>kctl apply -f</code> or <code>kctl slurm plan|apply</code>. Terraform: <code>kcore_slurm_cluster</code>.</p>
+            <p>Declare a Slurm cluster on kcoreOS with <code>kind: SlurmCluster</code>. Apply with <code>kctl apply -f</code> or <code>kctl slurm plan|apply</code>. Terraform: <code>kcore_slurm_cluster</code>. See <a href="slurm.html">Slurm</a>.</p>
 
             <h2 id="postgresqlcluster">PostgresqlCluster</h2>
-            <p>Multi-node Patroni PostgreSQL on kcoreOS: <code>kind: PostgresqlCluster</code>. Apply with <code>kctl apply -f</code> or <code>kctl pg-cluster</code>. There is no <code>kcore_postgresql_cluster</code> Terraform resource yet (single-node <code>kcore_postgresql</code> exists). See also <a href="postgresql.html">PostgreSQL</a>.</p>
+            <p>Multi-node Patroni PostgreSQL on kcoreOS: <code>kind: PostgresqlCluster</code>. Apply with <code>kctl apply -f</code> or <code>kctl pg-cluster</code>. Provider 0.9.1 has <code>kcore_postgresql</code> for one database on one node and no cluster resource. See <a href="postgresql-cluster.html">PostgreSQL cluster</a>.</p>
 
             <h2 id="ingress">IngressGateway, IngressRoute, WafPolicy</h2>
-            <p>North-south HTTPS terminates on an <code>IngressGateway</code>; routes and WAF policies are separate kinds. Apply with <code>kctl apply -f</code> or <code>kctl ingress-gateway</code> / <code>ingress-route</code> / <code>waf-policy</code>. Terraform: <code>kcore_ingress_gateway</code>, <code>kcore_ingress_route</code>, <code>kcore_waf_policy</code>.</p>
+            <p>North-south HTTPS terminates on an <code>IngressGateway</code> (Caddy, Let&rsquo;s Encrypt, Coraza). Routes and WAF policies are separate kinds. Terraform: <code>kcore_ingress_gateway</code>, <code>kcore_ingress_route</code>, <code>kcore_waf_policy</code>. See <a href="ingress.html">Ingress, WAF, and load balancing</a>.</p>
 
             <h2>Applying manifests</h2>
             <p>Use <code>kctl apply -f</code> for most resource kinds; the <code>kind</code> field is auto-detected. <strong>Host OS rollouts</strong> use <code>kctl update cluster apply -f rollout.yaml</code> instead — see <a href="cluster-and-node-upgrades.html">Host &amp; kcore upgrades</a>.</p>
