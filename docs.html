@@ -244,6 +244,7 @@
                         <h4 data-i18n="docs.nav.gettingstarted">Getting started</h4>
                         <ul>
                             <li><a href="docs/user/installation.html" data-i18n="docs.nav.installation">Installation</a></li>
+<li><a href="docs/user/whats-new-0-9-1.html" data-i18n="docs.nav.whatsnew091">What's new in 0.9.1</a></li>
                             <li><a href="docs/user/first-cluster.html" data-i18n="docs.nav.firstcluster">First cluster</a></li>
                             <li><a href="docs/user/add-node.html" data-i18n="docs.nav.addnode">Add a node</a></li>
                             <li><a href="docs/user/cluster-and-node-upgrades.html" data-i18n="docs.nav.upgrades">Host &amp; kcore upgrades</a></li>
@@ -267,6 +268,7 @@
                             <li><a href="docs/user/vm-migration.html" data-i18n="docs.nav.vmmigration">VM migration</a></li>
                             <li><a href="docs/user/import.html" data-i18n="docs.nav.import">Import from VMware or Proxmox</a></li>
                             <li><a href="docs/user/gpu-passthrough.html" data-i18n="docs.nav.gpu">GPU passthrough</a></li>
+<li><a href="docs/user/vgpu.html" data-i18n="docs.nav.vgpu">vGPU</a></li>
                         </ul>
                     </div>
                     <div class="docs-nav-section">
@@ -277,12 +279,15 @@
                     </div>
                     <div class="docs-nav-section"><h4 data-i18n="docs.nav.databases">Databases</h4><ul>
                         <li><a href="docs/user/postgresql.html" data-i18n="docs.nav.postgresql">PostgreSQL</a></li>
+<li><a href="docs/user/postgresql-cluster.html" data-i18n="docs.nav.pgcluster">PostgreSQL cluster</a></li>
                     </ul></div>
                     <div class="docs-nav-section">
                         <h4 data-i18n="docs.nav.networking">Networking</h4>
                         <ul>
                             <li><a href="docs/user/networks.html" data-i18n="docs.nav.networks">Networks</a></li>
                             <li><a href="docs/user/overlay-vxlan.html" data-i18n="docs.nav.vxlanoverlay">VXLAN overlay</a></li>
+<li><a href="docs/user/ingress.html" data-i18n="docs.nav.ingress">Ingress, WAF, and load balancing</a></li>
+<li><a href="docs/user/mail.html" data-i18n="docs.nav.mail">Mail server</a></li>
                         </ul>
                     </div>
                     <div class="docs-nav-section">
@@ -310,6 +315,7 @@
                     </div>
                     <div class="docs-nav-section"><h4 data-i18n="docs.nav.kubernetes">Kubernetes</h4><ul>
                         <li><a href="docs/user/kubernetes.html" data-i18n="docs.nav.k8s">Clusters</a></li>
+<li><a href="docs/user/slurm.html" data-i18n="docs.nav.slurm">Slurm</a></li>
                         </ul></div>
                     <div class="docs-nav-section">
                         <h4>Backup</h4>
@@ -341,8 +347,36 @@
                 <h1 id="user-guides" data-i18n="docs.hub.pageTitle">Documentation</h1>
                 <p class="docs-mode-hint docs-cli-only">Example preference: <strong>CLI</strong> — guides below emphasize <code>kctl</code> commands. Switch the toggle in the bar above to prioritize YAML manifests.</p>
                 <p class="docs-mode-hint docs-yaml-only">Example preference: <strong>YAML</strong> — use declarative manifests (<code>kctl apply -f</code>) wherever possible. Switch the toggle above for raw CLI command tables.</p>
-                <p class="docs-mode-hint docs-tf-only" data-i18n-html="docs.mode.tf.hub">Guides include Terraform examples for provider <code>kcorehypervisor/kcore</code> 0.8.0.</p>
+                <p class="docs-mode-hint docs-tf-only" data-i18n-html="docs.mode.tf.hub">Guides include Terraform examples for provider <code>kcorehypervisor/kcore</code> 0.9.1.</p>
                 <p data-i18n-html="docs.hub.lead">Operator-focused guides for installing kcore, managing clusters, creating VMs and containers, configuring networking and storage, and securing your infrastructure. Technical architecture and contributor docs live in the <a href="https://github.com/kcorehypervisor/kcore/tree/main/docs" style="color: var(--accent-primary);">kcore repository</a>.</p>
+
+                <h2 data-i18n="docs.nav.whatsnew091">What's new in 0.9.1</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
+                    <a href="docs/user/whats-new-0-9-1.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.wn091.title">What's new in 0.9.1</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.wn091.desc">Caddy ingress, Coraza WAF, certificates, PostgreSQL clusters, Slurm, vGPU, and mail.</div>
+                    </a>
+                    <a href="docs/user/ingress.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.ingress.title">Ingress, WAF, and load balancing</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.ingress.desc">Caddy HTTPS, Let's Encrypt, Coraza, and backend load balancing.</div>
+                    </a>
+                    <a href="docs/user/slurm.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.nav.slurm">Slurm</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Controller, login, and compute on the hosts. NFS exports /home and /scratch.</div>
+                    </a>
+                    <a href="docs/user/postgresql-cluster.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.nav.pgcluster">PostgreSQL cluster</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Patroni, its own etcd, and a writer VIP. Failover does not wait for the controller.</div>
+                    </a>
+                    <a href="docs/user/vgpu.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.nav.vgpu">vGPU</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">NVIDIA, Intel, and AMD slices on one node, attached to a VM.</div>
+                    </a>
+                    <a href="docs/user/mail.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.nav.mail">Mail server</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Stalwart SMTP, IMAP, and JMAP on the node, with Let's Encrypt.</div>
+                    </a>
+                </div>
 
                 <h2>Operate</h2>
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">

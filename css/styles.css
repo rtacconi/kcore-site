@@ -390,6 +390,18 @@ a:hover {
     overflow: hidden;
 }
 
+.hero-inception {
+    margin: 0 0 1.25rem;
+}
+
+.hero-inception img {
+    width: min(320px, 78%);
+    height: auto;
+    background: #fff;
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.9rem;
+}
+
 .hero-secondary-link {
     margin-top: 0.25rem;
     color: var(--text-tertiary);
@@ -430,6 +442,10 @@ a:hover {
     color: var(--text-secondary);
     line-height: 1.65;
     margin: 0;
+}
+
+.audience-card a {
+    color: var(--accent-primary);
 }
 
 .hero-background {
@@ -591,6 +607,10 @@ a:hover {
 .feature-card p {
     color: var(--text-secondary);
     line-height: 1.6;
+}
+
+.feature-card a {
+    color: var(--accent-primary);
 }
 
 /* Platform Section */
