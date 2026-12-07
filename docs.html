@@ -243,8 +243,10 @@
                     <div class="docs-nav-section">
                         <h4 data-i18n="docs.nav.gettingstarted">Getting started</h4>
                         <ul>
+                            <li><a href="docs/user/whats-new-0-8-3.html">What&rsquo;s new in 0.8.3</a></li>
+                            <li><a href="docs/user/whats-new-0-8-2.html">What&rsquo;s new in 0.8.2</a></li>
                             <li><a href="docs/user/installation.html" data-i18n="docs.nav.installation">Installation</a></li>
-<li><a href="docs/user/whats-new-0-9-1.html" data-i18n="docs.nav.whatsnew091">What's new in 0.9.1</a></li>
+                            <li><a href="docs/user/whats-new-0-9-1.html" data-i18n="docs.nav.whatsnew091">What's new in 0.9.1</a></li>
                             <li><a href="docs/user/first-cluster.html" data-i18n="docs.nav.firstcluster">First cluster</a></li>
                             <li><a href="docs/user/add-node.html" data-i18n="docs.nav.addnode">Add a node</a></li>
                             <li><a href="docs/user/cluster-and-node-upgrades.html" data-i18n="docs.nav.upgrades">Host &amp; kcore upgrades</a></li>
@@ -264,6 +266,7 @@
                         <ul>
                             <li><a href="docs/user/vm-creation.html" data-i18n="docs.nav.vmcreation">VM creation</a></li>
                             <li><a href="docs/user/images.html" data-i18n="docs.nav.vmimages">VM images</a></li>
+                            <li><a href="docs/user/ha-vms.html">High availability</a></li>
                             <li><a href="docs/user/vm-migration.html" data-i18n="docs.nav.vmmigration">VM migration</a></li>
                             <li><a href="docs/user/import.html" data-i18n="docs.nav.import">Import from VMware or Proxmox</a></li>
                             <li><a href="docs/user/gpu-passthrough.html" data-i18n="docs.nav.gpu">GPU passthrough</a></li>
@@ -318,9 +321,10 @@
                         <li><a href="docs/user/kubernetes.html" data-i18n="docs.nav.k8s">Clusters</a></li>
                         </ul></div>
                     <div class="docs-nav-section">
-                        <h4>Backup</h4>
+                        <h4>Paid products</h4>
                         <ul>
                             <li><a href="docs/user/vault.html">kcore Vault</a></li>
+                            <li><a href="docs/user/provisioning.html">kcore Provisioning</a></li>
                         </ul>
                     </div>
                     <div class="docs-nav-section">
@@ -350,27 +354,131 @@
                 <p class="docs-mode-hint docs-tf-only" data-i18n-html="docs.mode.tf.hub">Guides include Terraform examples for provider <code>kcorehypervisor/kcore</code> 0.9.1.</p>
                 <p data-i18n-html="docs.hub.lead">Operator-focused guides for installing kcore, managing clusters, creating VMs and containers, configuring networking and storage, and securing your infrastructure. Technical architecture and contributor docs live in the <a href="https://github.com/kcorehypervisor/kcore/tree/main/docs" style="color: var(--accent-primary);">kcore repository</a>.</p>
 
-                <h2 data-i18n="docs.nav.whatsnew091">What's new in 0.9.1</h2>
+                <h2 data-i18n="docs.hub.h2.gettingstarted">Getting started</h2>
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
+                    <a href="docs/user/whats-new-0-8-3.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">What&rsquo;s new in 0.8.3</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">One cluster declaration for the release, the update policy, and the node list.</div>
+                    </a>
+                    <a href="docs/user/whats-new-0-8-2.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">What&rsquo;s new in 0.8.2</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Kubernetes dual-CA rotation, etcd backups and CSI snapshots, Ceph day-2 lifecycle.</div>
+                    </a>
+                    <a href="docs/user/installation.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.install.title">Installation</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.install.desc">System requirements, create cluster PKI, and connect kctl.</div>
+                    </a>
                     <a href="docs/user/whats-new-0-9-1.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
                         <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.wn091.title">What's new in 0.9.1</div>
                         <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.wn091.desc">Caddy ingress, Coraza WAF, certificates, PostgreSQL clusters, Slurm, vGPU, and mail.</div>
                     </a>
-                    <a href="docs/user/ingress.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.ingress.title">Ingress, WAF, and load balancing</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.ingress.desc">Caddy HTTPS, Let's Encrypt, Coraza, and backend load balancing.</div>
+                    <a href="docs/user/first-cluster.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.firstcluster.title">First cluster</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.firstcluster.desc">Boot ISO, install to disk, approve the node, create your first VM.</div>
                     </a>
-                    <a href="docs/user/slurm.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.nav.slurm">Slurm</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Controller, login, and compute on the hosts. NFS exports /home and /scratch.</div>
+                    <a href="docs/user/add-node.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.addnode.title">Add a node</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.addnode.desc">Agent nodes, HA controllers, and cross-DC expansion.</div>
+                    </a>
+                    <a href="docs/user/cluster-and-node-upgrades.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.upgrades.title">Host &amp; kcore upgrades</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.upgrades.desc">Roll kcoreOS nodes to a kcore release tag. Not for Kubernetes — that is kcore_kubernetes_cluster.version.</div>
+                    </a>
+                    <a href="docs/user/appliance-console.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.appliance.title">Appliance console</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.appliance.desc">Read-only local TUI, status pages, shortcuts, and console security model.</div>
+                    </a>
+                </div>
+
+                <h2>Operate</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
+                    <a href="docs/user/dashboard.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">Dashboard</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Sign-in with TOTP, roles, serial console, release rollouts, every resource page.</div>
+                    </a>
+                    <a href="docs/user/terraform.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">Terraform provider</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Resources for clusters, nodes, VMs, storage, updates, and Vault policies.</div>
+                    </a>
+                    <a href="docs/user/ai-agent.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">MCP and the AI agent</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Editors and kctl agent: ask, plan, apply with human approval.</div>
+                    </a>
+                </div>
+
+                <h2 data-i18n="docs.hub.h2.virtualmachines">Virtual machines</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
+                    <a href="docs/user/vm-creation.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.vmcreate.title">VM creation</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.vmcreate.desc">CLI and YAML creation, images, SSH keys, cloud-init, scheduling.</div>
+                    </a>
+                    <a href="docs/user/images.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.images.title">VM images</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.images.desc">Controller downloads, node upload, formats, and readiness checks.</div>
+                    </a>
+                    <a href="docs/user/ha-vms.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">High availability</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Detect a dead host, fence its disk, restart VMs by priority.</div>
+                    </a>
+                    <a href="docs/user/vm-migration.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.vmmig.title">VM migration</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.vmmig.desc">Cold drain and Cloud Hypervisor live migration over shared RBD, with fenced failover.</div>
+                    </a>
+                    <a href="docs/user/import.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.import.title">Import from VMware or Proxmox</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.import.desc">Inventory a vCenter or Proxmox estate, convert exported disks, and apply with Terraform.</div>
+                    </a>
+                    <a href="docs/user/gpu-passthrough.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.gpu.title">GPU passthrough</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.gpu.desc">Named GPUs, cluster inventory, and cold migration onto a free card.</div>
+                    </a>
+                    <a href="docs/user/vgpu.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.nav.vgpu">vGPU</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">NVIDIA, Intel, and AMD slices on one node, attached to a VM.</div>
+                    </a>
+                </div>
+
+                <h2 data-i18n="docs.hub.h2.containers">Containers</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
+                    <a href="docs/user/containers.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.containers.title">Container lifecycle</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.containers.desc">Create, start, stop, and delete OCI containers alongside VMs.</div>
+                    </a>
+                </div>
+
+                <h2 data-i18n="docs.nav.databases">AI and data</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
+                    <a href="docs/user/postgresql.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.nav.postgresql">PostgreSQL</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">One database on one node, on a Unix socket.</div>
                     </a>
                     <a href="docs/user/postgresql-cluster.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
                         <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.nav.pgcluster">PostgreSQL cluster</div>
                         <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Patroni, its own etcd, and a writer VIP. Failover does not wait for the controller.</div>
                     </a>
+                    <a href="docs/user/slurm.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.nav.slurm">Slurm</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Controller, login, and compute on the hosts. NFS exports /home and /scratch.</div>
+                    </a>
                     <a href="docs/user/vgpu.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
                         <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.nav.vgpu">vGPU</div>
                         <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">NVIDIA, Intel, and AMD slices on one node, attached to a VM.</div>
+                    </a>
+                </div>
+
+                <h2 data-i18n="docs.hub.h2.networking">Networking</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
+                    <a href="docs/user/networks.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.networks.title">Networks</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.networks.desc">NAT, bridge, and VXLAN, optional IPv6, east-west filtering, and multi-homed VMs.</div>
+                    </a>
+                    <a href="docs/user/overlay-vxlan.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.vxlan.title">VXLAN overlay</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.vxlan.desc">VNI derivation, peer discovery, address reuse, and outbound NAT.</div>
+                    </a>
+                    <a href="docs/user/ingress.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.ingress.title">Ingress, WAF, and load balancing</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.ingress.desc">Caddy HTTPS, Let's Encrypt, Coraza, and backend load balancing.</div>
                     </a>
                     <a href="docs/user/mail.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
                         <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.nav.mail">Mail server</div>
@@ -378,161 +486,73 @@
                     </a>
                 </div>
 
-                <h2>Operate</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
-                    <a href="docs/user/dashboard.html">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">Dashboard</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Sign-in with TOTP, roles, serial console, release rollouts, every resource page.</div>
-                    </a>
-                    <a href="docs/user/terraform.html">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">Terraform provider</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Resources for clusters, nodes, VMs, storage, updates, and Vault policies.</div>
-                    </a>
-                    <a href="docs/user/ai-agent.html">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">MCP and the AI agent</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Editors and kctl agent: ask, plan, apply with human approval.</div>
-                    </a>
-                </div>
-
-                <h2 data-i18n="docs.hub.h2.gettingstarted">Getting started</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
-                    <a href="docs/user/installation.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.install.title">Installation</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.install.desc">System requirements, create cluster PKI, and connect kctl.</div>
-                    </a>
-                    <a href="docs/user/first-cluster.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.firstcluster.title">First cluster</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.firstcluster.desc">Boot ISO, install to disk, approve the node, create your first VM.</div>
-                    </a>
-                    <a href="docs/user/add-node.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.addnode.title">Add a node</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.addnode.desc">Agent nodes, HA controllers, and cross-DC expansion.</div>
-                    </a>
-                    <a href="docs/user/cluster-and-node-upgrades.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.upgrades.title">Host &amp; kcore upgrades</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.upgrades.desc">Roll kcoreOS nodes to a kcore release tag. Not for Kubernetes — that is kcore_kubernetes_cluster.version.</div>
-                    </a>
-                    <a href="docs/user/appliance-console.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.appliance.title">Appliance console</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.appliance.desc">Read-only local TUI, status pages, shortcuts, and console security model.</div>
-                    </a>
-                </div>
-
-                <h2 data-i18n="docs.hub.h2.virtualmachines">Virtual machines</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
-                    <a href="docs/user/vm-creation.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.vmcreate.title">VM creation</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.vmcreate.desc">CLI and YAML creation, images, SSH keys, cloud-init, scheduling.</div>
-                    </a>
-                    <a href="docs/user/images.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.images.title">VM images</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.images.desc">Controller downloads, node upload, formats, and readiness checks.</div>
-                    </a>
-                    <a href="docs/user/ha-vms.html">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">High availability</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Detect a dead host, fence its disk, restart VMs by priority.</div>
-                    </a>
-                    <a href="docs/user/vm-migration.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.vmmig.title">VM migration</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.vmmig.desc">Cold drain and Cloud Hypervisor live migration over shared RBD, with fenced failover.</div>
-                    </a>
-                    <a href="docs/user/import.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.import.title">Import from VMware or Proxmox</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.import.desc">Inventory a vCenter or Proxmox estate, convert exported disks, and apply with Terraform.</div>
-                    </a>
-                    <a href="docs/user/gpu-passthrough.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.gpu.title">GPU passthrough</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.gpu.desc">Named GPUs, cluster inventory, and cold migration onto a free card.</div>
-                    </a>
-                </div>
-
-                <h2 data-i18n="docs.hub.h2.containers">Containers</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
-                    <a href="docs/user/containers.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.containers.title">Container lifecycle</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.containers.desc">Create, start, stop, and delete OCI containers alongside VMs.</div>
-                    </a>
-                </div>
-
-                <h2 data-i18n="docs.hub.h2.networking">Networking</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
-                    <a href="docs/user/networks.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.networks.title">Networks</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.networks.desc">NAT, bridge, and VXLAN, optional IPv6, east-west filtering, and multi-homed VMs.</div>
-                    </a>
-                    <a href="docs/user/overlay-vxlan.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.vxlan.title">VXLAN overlay</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.vxlan.desc">VNI derivation, peer discovery, address reuse, and outbound NAT.</div>
-                    </a>
-                </div>
-
                 <h2 data-i18n="docs.hub.h2.storage">Storage</h2>
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
-                    <a href="docs/user/storage.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
+                    <a href="docs/user/storage.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
                         <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.storage.title">Storage backends</div>
                         <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.storage.desc">Filesystem, LVM, and ZFS backends, day-0 configuration.</div>
                     </a>
-                    <a href="docs/user/storage-day2.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
+                    <a href="docs/user/storage-day2.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
                         <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.day2.title">Day-2 operations</div>
                         <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.day2.desc">Declarative DiskLayout resources, classifier safety gates, per-node apply-disk push.</div>
                     </a>
-                    <a href="docs/user/storage-vsan.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
+                    <a href="docs/user/storage-vsan.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
                         <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.vsan.title">kcore SAN (Ceph)</div>
                         <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.vsan.desc">Replicated Ceph pool, RBD disks, fenced failover, and safe member removal.</div>
-                    </a>
-                    <a href="docs/user/vm-migration.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.vmmig.title">VM migration</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.vmmig.desc">Cold drain and Cloud Hypervisor live migration over shared RBD, with fenced failover.</div>
-                    </a>
-                </div>
-
-                <h2>Paid products</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
-                    <a href="docs/user/vault.html">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">kcore Vault</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Backup appliance: architecture, immutability, ZFS repository, and S3 Object Lock.</div>
-                    </a>
-                    <a href="docs/user/provisioning.html">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">kcore Provisioning</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Bare metal over BMC: Redfish, IPMI, UEFI HTTP boot, RAID and BIOS profiles, disk checks.</div>
                     </a>
                 </div>
 
                 <h2 data-i18n="docs.hub.h2.security">Security</h2>
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
-                    <a href="docs/user/security-groups.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
+                    <a href="docs/user/security-groups.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
                         <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.sg.title">Security groups</div>
                         <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.sg.desc">YAML manifests, ingress rules, DNAT, VM and network attachment.</div>
                     </a>
-                    <a href="docs/user/compliance.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
+                    <a href="docs/user/compliance.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
                         <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.compliance.title">Compliance</div>
                         <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.compliance.desc">Report categories, framework mappings, implemented and planned features.</div>
                     </a>
-                    <a href="docs/user/certificates.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
+                    <a href="docs/user/certificates.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
                         <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.certs.title">Certificates &amp; encryption</div>
                         <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.certs.desc">mTLS, PKI hierarchy, rotation, CRL/OCSP revocation, LUKS disk encryption.</div>
                     </a>
                 </div>
 
-                                <h2 data-i18n="docs.hub.h2.kubernetes">Kubernetes</h2>
+                <h2 data-i18n="docs.hub.h2.reference">Reference</h2>
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
-                    <a href="docs/user/kubernetes.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
+                    <a href="docs/user/kctl-reference.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.kctl.title">kctl CLI</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.kctl.desc">Complete command reference: every command, subcommand, and flag.</div>
+                    </a>
+                    <a href="docs/user/yaml-manifests.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.yaml.title">YAML manifests</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.yaml.desc">VM, Network, SshKey, Container, and SecurityGroup manifest reference with examples.</div>
+                    </a>
+                </div>
+
+                <h2 data-i18n="docs.hub.h2.kubernetes">Kubernetes</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
+                    <a href="docs/user/kubernetes.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
                         <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.k8s.title">Kubernetes clusters</div>
                         <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.k8s.desc">Create a cluster, keep an API VIP, announce Cilium L2 addresses, and mount LVM or ZFS volumes.</div>
                     </a>
                 </div>
 
-<h2 data-i18n="docs.hub.h2.reference">Reference</h2>
+                <h2>Paid products</h2>
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
-                    <a href="docs/user/kctl-reference.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.kctl.title">kctl CLI</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.kctl.desc">Complete command reference: every command, subcommand, and flag.</div>
+                    <a href="docs/user/vault.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">kcore Vault</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Backup appliance: architecture, immutability, ZFS repository, and S3 Object Lock.</div>
                     </a>
-                    <a href="docs/user/yaml-manifests.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
-                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.yaml.title">YAML manifests</div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.yaml.desc">VM, Network, SshKey, Container, and SecurityGroup manifest reference with examples.</div>
+                    <a href="docs/user/provisioning.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
+                        <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;">kcore Provisioning</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Bare metal over BMC: Redfish, IPMI, UEFI HTTP boot, RAID and BIOS profiles, disk checks.</div>
                     </a>
-                    <a href="docs/user/licensing.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='var(--accent-primary)'" onmouseout="this.style.borderColor='var(--border-primary)'">
+                </div>
+
+                <h2 data-i18n="docs.nav.licensing">Licensing</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 2rem;">
+                    <a href="docs/user/licensing.html" style="background: var(--bg-card); border: 1px solid var(--border-primary); border-radius: 0.75rem; padding: 1.25rem; text-decoration: none;">
                         <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem;" data-i18n="docs.hub.card.licensing.title">Licensing &amp; editions</div>
                         <div style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;" data-i18n="docs.hub.card.licensing.desc">Open-core model, Community vs Standard vs Premium.</div>
                     </a>
