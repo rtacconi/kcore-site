@@ -142,6 +142,9 @@
             <p>The live ISO answers SSH and the node agent the same way the QEMU lab does. The live host firewall is off, so an install over the public NIC works. sshd listens on <code>0.0.0.0</code>. The console advertises SSH and port 9091. Management HTTPS and the dashboard listen on 8443.</p>
             <p>Bare-metal install uses one guest gateway. An unknown uplink fails the install. The installer no longer copies a gateway or a NIC out of one site&rsquo;s lab notes.</p>
 
+            <h2>Image</h2>
+            <p>kcoreOS ships <code>xfsprogs</code>. The node agent formats PostgreSQL volumes with <code>mkfs.xfs</code>, and reflink is what lets a major upgrade roll back. The kernel module was already in the image.</p>
+
             <h2>Nodes</h2>
             <p>MCP <code>installToDisk</code> installs a controller node, including RAID disks and the management fields. Plan and apply accept <code>kind: Node</code> through <code>PlanNodeSpec</code> and <code>ApplyNodeSpec</code>. The same manifest installs a machine that is still on the live ISO, or reconciles one that is already installed.</p>
 
@@ -162,7 +165,7 @@
 
             <h2>API</h2>
             <ul>
-                <li>Generation 1 lists features, deprecations, and kinds from <code>GetApiInfo</code>. Removal of deprecated RPCs waits until 0.11.0.</li>
+                <li>Generation 1 lists features, deprecations, and kinds from <code>GetApiInfo</code>. Removal of deprecated RPCs waits until 1.2.0.</li>
                 <li>An unknown manifest kind is refused before the client dials.</li>
                 <li><code>serde_json</code> is bumped for the RustSec advisories that landed with this contract.</li>
                 <li>Enforcement is still a warning. Agents must stay on the same release as the controller, or older. An agent newer than the controller is refused.</li>
