@@ -72,6 +72,7 @@
                 <li><a href="whats-new-0-8-3.html">What&rsquo;s new in 0.8.3</a></li>
                 <li><a href="whats-new-0-8-2.html">What&rsquo;s new in 0.8.2</a></li>
                 <li><a href="installation.html" data-i18n="docs.nav.installation">Installation</a></li>
+<li><a href="whats-new-1-0-0.html">What's new in 1.0.0</a></li>
 <li><a href="whats-new-0-9-1.html" data-i18n="docs.nav.whatsnew091">What's new in 0.9.1</a></li>
                 <li><a href="first-cluster.html" data-i18n="docs.nav.firstcluster">First cluster</a></li>
                 <li><a href="add-node.html" class="active" data-i18n="docs.nav.addnode">Add a node</a></li>
@@ -149,7 +150,7 @@
 metadata:
   name: prod
 spec:
-  version: v0.8.3
+  version: v1.0.0
   nodes:
     - name: node-107
       address: 192.168.40.107
@@ -161,11 +162,11 @@ spec:
             <p>Apply: <code>kctl apply -f cluster.yaml</code></p>
             </div>
             <div class="docs-tf-only">
-            <p class="docs-mode-hint docs-tf-only" data-i18n-html="docs.mode.tf">Showing <strong>Terraform</strong> examples. Provider source is <code>kcorehypervisor/kcore</code>, version 0.8.3.</p>
+            <p class="docs-mode-hint docs-tf-only" data-i18n-html="docs.mode.tf">Showing <strong>Terraform</strong> examples. Provider source is <code>kcorehypervisor/kcore</code>, version 1.0.0.</p>
             <p data-i18n-html="docs.mode.tf.join">Add another <code>node</code> block on <code>kcore_cluster</code>. Removing a block only drops it from state; the disk is not wiped.</p>
 <pre><code>resource "kcore_cluster" "prod" {
   name      = "prod"
-  version   = "v0.8.3"
+  version   = "v1.0.0"
   certs_dir = "${path.module}/certs"
 
   node {

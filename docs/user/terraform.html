@@ -61,6 +61,7 @@
                 <li><a href="whats-new-0-8-3.html">What&rsquo;s new in 0.8.3</a></li>
                 <li><a href="whats-new-0-8-2.html">What&rsquo;s new in 0.8.2</a></li>
                 <li><a href="installation.html" data-i18n="docs.nav.installation">Installation</a></li>
+<li><a href="whats-new-1-0-0.html">What's new in 1.0.0</a></li>
 <li><a href="whats-new-0-9-1.html" data-i18n="docs.nav.whatsnew091">What's new in 0.9.1</a></li>
                 <li><a href="first-cluster.html" data-i18n="docs.nav.firstcluster">First cluster</a></li>
                 <li><a href="add-node.html" data-i18n="docs.nav.addnode">Add a node</a></li>
@@ -125,13 +126,13 @@
             <p class="docs-version-banner" data-docs-version="latest"></p>
             <h1>Terraform provider</h1>
 
-            <p>The provider <code>kcorehypervisor/kcore</code> talks to the controller over gRPC, the same API <code>kctl</code> uses. It creates a cluster, installs and joins nodes, and then manages everything on it: VMs, networks, volumes, Ceph, Kubernetes clusters, ingress, host updates, and the Vault policies that protect the VMs. Use the release that matches the controller. For kcore 0.9.1 that is provider 0.9.1. Prefer one <code>kcore_cluster</code> with <code>version</code>, <code>update</code>, and <code>node</code> blocks over separate PKI, node, and version resources.</p>
+            <p>The provider <code>kcorehypervisor/kcore</code> talks to the controller over gRPC, the same API <code>kctl</code> uses. It creates a cluster, installs and joins nodes, and then manages everything on it: VMs, networks, volumes, Ceph, Kubernetes clusters, ingress, host updates, and the Vault policies that protect the VMs. Use the release that matches the controller. For kcore 1.0.0 that is provider 1.0.0. Prefer one <code>kcore_cluster</code> with <code>version</code>, <code>update</code>, and <code>node</code> blocks over separate PKI, node, and version resources.</p>
 
             <pre><code>terraform {
   required_providers {
     kcore = {
       source  = "kcorehypervisor/kcore"
-      version = "0.9.1"
+      version = "1.0.0"
     }
   }
 }
@@ -147,7 +148,7 @@ provider "kcore" {
 
 resource "kcore_cluster" "prod" {
   name      = "prod"
-  version   = "v0.9.1"
+  version   = "v1.0.0"
   certs_dir = "${path.module}/certs"
 
   update {
@@ -182,7 +183,7 @@ resource "kcore_cluster" "prod" {
             <p>This is the whole update. Change the version and apply. The controller resolves the tag, updates a canary node, compares it with the others for the soak time, then updates the rest one at a time. A failed node rolls back.</p>
             <pre><code># kcore/NixOS host release — not Kubernetes
 resource "kcore_cluster_version" "this" {
-  version             = "v0.8.2"
+  version             = "v1.0.0"
   drain_vms           = true
   canary_soak_seconds = 14400   # 4 hours. 0 means 1 hour, or 24 hours across a NixOS release change
   canary_node         = "node-b"

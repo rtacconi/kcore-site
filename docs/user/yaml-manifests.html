@@ -62,6 +62,7 @@
                 <li><a href="whats-new-0-8-3.html">What&rsquo;s new in 0.8.3</a></li>
                 <li><a href="whats-new-0-8-2.html">What&rsquo;s new in 0.8.2</a></li>
                 <li><a href="installation.html" data-i18n="docs.nav.installation">Installation</a></li>
+<li><a href="whats-new-1-0-0.html">What's new in 1.0.0</a></li>
 <li><a href="whats-new-0-9-1.html" data-i18n="docs.nav.whatsnew091">What's new in 0.9.1</a></li>
                 <li><a href="first-cluster.html" data-i18n="docs.nav.firstcluster">First cluster</a></li>
                 <li><a href="add-node.html" data-i18n="docs.nav.addnode">Add a node</a></li>
@@ -135,7 +136,7 @@
 <pre><code>kctl apply -f &lt;file.yaml&gt;</code></pre>
 </div>
             <p class="docs-mode-hint docs-cli-only">You are browsing in <strong>CLI</strong> mode. This page is the YAML manifest reference—switch the toggle above to <strong>YAML</strong> for the intended view, or open the <a href="kctl-reference.html">kctl CLI reference</a> for commands only.</p>
-            <p class="docs-mode-hint docs-tf-only" data-i18n-html="docs.mode.tf">Showing <strong>Terraform</strong> examples. Provider source is <code>kcorehypervisor/kcore</code>, version 0.8.3.</p>
+            <p class="docs-mode-hint docs-tf-only" data-i18n-html="docs.mode.tf">Showing <strong>Terraform</strong> examples. Provider source is <code>kcorehypervisor/kcore</code>, version 1.0.0.</p>
 
             <!-- ======= VM ======= -->
             <h2>VM manifest <span style="color:var(--text-secondary);font-weight:400;font-size:.85em">(kind: VM)</span></h2>
@@ -633,7 +634,7 @@ unchanged VM 'web-01'</code></pre>
 
             <div class="docs-tf-only">
             <h2>Terraform</h2>
-            <p data-i18n-html="docs.mode.tf">Showing <strong>Terraform</strong> examples. Provider source is <code>kcorehypervisor/kcore</code>, version 0.8.3.</p>
+            <p data-i18n-html="docs.mode.tf">Showing <strong>Terraform</strong> examples. Provider source is <code>kcorehypervisor/kcore</code>, version 1.0.0.</p>
             <p data-i18n-html="docs.mode.tf.pg">Declare the database with <code>kcore_postgresql</code>. Only <code>port</code> changes in place.</p>
             <p data-i18n-html="docs.mode.tf.gpu">On <code>kcore_vm</code>, <code>gpus</code> takes GPU, NIC, or NVMe names such as <code>radeon0</code>, <code>vgpus</code> takes slices such as <code>A2-4C</code>, and <code>pci_devices</code> takes raw PCI addresses. Use one of the three. The VM must be stopped to change them. <code>storage_backend</code> on that resource is filesystem, lvm, or zfs.</p>
             <p data-i18n-html="docs.mode.tf.join"><code>kcore_node</code> takes one <code>join_controller</code>, the bootstrap controller address. A list of join controllers is CLI and YAML only.</p>
@@ -874,7 +875,7 @@ data "kcore_vm" "web" {
             <p>Declare a Slurm cluster on kcoreOS with <code>kind: SlurmCluster</code>. Apply with <code>kctl apply -f</code> or <code>kctl slurm plan|apply</code>. Terraform: <code>kcore_slurm_cluster</code>. See <a href="slurm.html">Slurm</a>.</p>
 
             <h2 id="postgresqlcluster">PostgresqlCluster</h2>
-            <p>Multi-node Patroni PostgreSQL on kcoreOS: <code>kind: PostgresqlCluster</code>. Apply with <code>kctl apply -f</code> or <code>kctl pg-cluster</code>. Provider 0.9.1 has <code>kcore_postgresql</code> for one database on one node and no cluster resource. See <a href="postgresql-cluster.html">PostgreSQL cluster</a>.</p>
+            <p>Multi-node Patroni PostgreSQL on kcoreOS: <code>kind: PostgresqlCluster</code>. Apply with <code>kctl apply -f</code> or <code>kctl pg-cluster</code>. Provider 1.0.0 has <code>kcore_postgresql</code> for one database on one node. Declare the Patroni cluster with the manifest. See <a href="postgresql-cluster.html">PostgreSQL cluster</a>.</p>
 
             <h2 id="ingress">IngressGateway, IngressRoute, WafPolicy</h2>
             <p>North-south HTTPS terminates on an <code>IngressGateway</code> (Caddy, Let&rsquo;s Encrypt, Coraza). Routes and WAF policies are separate kinds. Terraform: <code>kcore_ingress_gateway</code>, <code>kcore_ingress_route</code>, <code>kcore_waf_policy</code>. See <a href="ingress.html">Ingress, WAF, and load balancing</a>.</p>
