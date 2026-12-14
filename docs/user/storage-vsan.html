@@ -285,13 +285,13 @@ resource "kcore_object_user" "app" {
             </div>
 
             <h2 id="configuring">Configuring Ceph</h2>
-            <p>1.0.0 reads these fields from <code>kind: CephCluster</code>. <code>kctl apply -f</code> sends all of them. Terraform provider 1.0.0 <code>kcore_ceph_cluster</code> sets members, replication, <code>encrypt_osds</code>, and <code>external</code>. It does not yet have attributes for pools, recovery, messenger mode, image features, or cache policy.</p>
+            <p>A <code>kind: CephCluster</code> manifest sets these fields. <code>kctl apply -f</code> sends all of them. Terraform provider 1.0.0 <code>kcore_ceph_cluster</code> sets members, replication, <code>encrypt_osds</code>, and <code>external</code>. It does not yet have attributes for pools, erasure profiles, recovery, messenger mode, image features, or cache policy.</p>
             <p>YAML defaults <code>encryptOsds</code> to true, so OSDs are dm-crypt. The provider sends false when <code>encrypt_osds</code> is omitted. Set it to true when you want the same default. It cannot change after an OSD exists.</p>
 
             <h3>Pools, recovery, and RBD defaults</h3>
             <p>An empty <code>pools</code> list still creates the default RBD pool <code>kcore-vms</code>. Extra pools take <code>application</code> (<code>rbd</code>, <code>cephfs</code>, or <code>rgw</code>), <code>size</code>, <code>minSize</code>, <code>pgNum</code> (0 leaves the autoscaler), <code>crushRule</code>, <code>compressionMode</code> (<code>none</code>, <code>passive</code>, <code>aggressive</code>, <code>force</code>), and <code>quotaBytes</code>.</p>
-            <p><code>poolType: erasure</code> needs <code>erasureProfile</code>, the name of a profile that already exists in Ceph. kcore passes that name to <code>ceph osd pool create</code>. It does not create the profile.</p>
-            <p><code>stripeUnit</code> and the pool flags <code>allowEcOptimizations</code>, <code>allowEcOverwrites</code>, <code>bulk</code>, <code>pgAutoscaleMode</code>, and target size are not <code>CephCluster</code> fields in 1.0.0. <code>kctl apply</code> does not set them. Ceph keeps its own 4 KiB stripe unit. See <a href="https://github.com/kcorehypervisor/kcore/issues/145">issue 145</a>.</p>
+            <p><code>erasureProfiles</code> creates the profile before any pool that names it. <code>plugin</code> is <code>jerasure</code>, <code>isa</code>, or <code>clay</code>. <code>stripeUnit</code> is bytes. <code>0</code> leaves Ceph's 4096. <code>16384</code> is the Tentacle value. A set value is a multiple of 4096, up to 16777216. <code>k</code>, <code>m</code>, <code>plugin</code>, and <code>stripeUnit</code> cannot change after Ceph has that profile name.</p>
+            <p><code>ecOptimizationsDefault: true</code> sets <code>osd_pool_default_flag_ec_optimizations</code>. On an erasure pool, <code>allowEcOptimizations</code> and <code>allowEcOverwrites</code> set those flags. Overwrites have to be on before RBD or CephFS can overwrite objects in the pool. An omitted bool is left as Ceph has it. <code>bulk</code>, <code>pgAutoscaleMode</code> (<code>on</code>, <code>warn</code>, <code>off</code>), <code>compressionAlgorithm</code> (<code>snappy</code>, <code>zlib</code>, <code>zstd</code>, <code>lz4</code>), <code>targetSizeBytes</code>, and <code>targetSizeRatioBp</code> (4000 is 40%) are the other pool knobs. The 1.0.0 release does not apply this block.</p>
             <p><code>recovery</code> sets <code>maxBackfills</code>, <code>recoveryMaxActive</code>, a scrub window (<code>scrubBeginHour</code> and <code>scrubEndHour</code>, <code>-1</code> leaves Ceph's hours), and <code>nearfullRatioBp</code> (8500 is 85%). <code>msMode</code> is <code>secure</code> or <code>prefer-crc</code>. <code>imageFeatures</code> overrides the features on new RBD images; the default is <code>layering,exclusive-lock</code>. <code>cachePolicy</code> is <code>writeback</code> (the default) or <code>writethrough</code> for new maps.</p>
             <p><code>failureDomain</code> is <code>host</code> (the default), <code>rack</code>, or <code>room</code>. <code>stretch: true</code> with <code>failureDomain: room</code> turns on stretch mode. A node can set <code>role</code> (<code>full</code>, <code>mon</code>, or <code>osd</code>), <code>weight</code>, <code>deviceClass</code>, <code>rack</code>, and <code>room</code>.</p>
 <div class="docs-yaml-only">
@@ -304,6 +304,14 @@ spec:
   msMode: secure
   imageFeatures: layering,exclusive-lock
   cachePolicy: writeback
+  ecOptimizationsDefault: true
+  erasureProfiles:
+    - name: archive
+      plugin: isa
+      k: 4
+      m: 2
+      stripeUnit: 16384
+      crushFailureDomain: host
   recovery:
     maxBackfills: 1
     recoveryMaxActive: 1
@@ -318,7 +326,12 @@ spec:
     - name: archive
       application: rgw
       poolType: erasure
-      erasureProfile: ec42
+      erasureProfile: archive
+      allowEcOptimizations: true
+      allowEcOverwrites: false
+      bulk: true
+      pgAutoscaleMode: on
+      targetSizeRatioBp: 4000
   nodes:
     - nodeId: dell-1
       role: full
