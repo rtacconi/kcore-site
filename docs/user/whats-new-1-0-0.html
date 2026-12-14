@@ -155,7 +155,7 @@
             <p>Hypervisor nodes can map RBD from a Ceph cluster kcore does not run, including croit, with a pool-scoped key. The dashboard shows managed and client modes. Storage permissions can be scoped. Kea can ignore a foreign DHCP owner.</p>
             <p>An installer or teardown that left <code>{ ... }: {}</code> in <code>/etc/nixos/kcore-ceph.nix</code> is treated as not owning Ceph, so the client config can write <code>/etc/ceph</code>.</p>
             <p>Volume QoS and RBD namespaces are stored. Trash can be listed from a client node. CephFS and RGW are recorded without starting those daemons on the hypervisors. A shared filesystem attaches to a stopped VM as virtio-fs, and virtiofsd 1.13 starts in the background.</p>
-            <p><code>stripe_unit</code> and erasure-pool flags such as <code>allow_ec_optimizations</code> are still outside the <code>CephCluster</code> manifest. See <a href="storage-vsan.html">kcore SAN</a>.</p>
+            <p><code>stripeUnit</code> and erasure-pool flags such as <code>allowEcOptimizations</code> are still outside the <code>CephCluster</code> manifest. Pools, recovery, messenger mode, image features, cache policy, and an external or croit cluster are in <a href="storage-vsan.html#configuring">Configuring Ceph</a>.</p>
 
             <h2>Operator Nix</h2>
             <p><code>kind: NixConfig</code> writes operator Nix into <code>/etc/nixos/operator.d</code>, which the host flake imports. A guard module keeps fragments off options the typed kinds already render. <code>parameters</code>, <code>dependsOn</code>, and a ready gate order fragments across nodes. kctl, YAML, and MCP share the resource.</p>
