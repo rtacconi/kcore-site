@@ -375,7 +375,7 @@ const translations = {
     "docs.mode.tf.gpu": "On <code>kcore_vm</code>, <code>gpus</code> takes GPU, NIC, or NVMe names such as <code>radeon0</code>, <code>vgpus</code> takes slices such as <code>A2-4C</code>, and <code>pci_devices</code> takes raw PCI addresses. Use one of the three. The VM must be stopped to change them. <code>storage_backend</code> on that resource is filesystem, lvm, or zfs.",
     "docs.mode.tf.pg": "Declare the database with <code>kcore_postgresql</code>. Only <code>port</code> changes in place.",
     "docs.mode.tf.kctl": "This page is the <code>kctl</code> reference. Terraform examples are on the task pages, such as <a href=\"vm-creation.html\">VM creation</a>.",
-    "docs.mode.tf.hub": "Guides include Terraform examples for provider <code>kcorehypervisor/kcore</code> 1.0.0.",
+    "docs.mode.tf.hub": "Guides include Terraform examples for provider <code>kcorehypervisor/kcore</code> 1.0.1.",
     "docs.mode.tf.cephvm": "<code>kcore_vm</code> <code>storage_backend</code> is filesystem, lvm, or zfs. Put a VM on Ceph with <code>kctl create vm --storage-backend ceph</code> or a VM manifest. A Ceph data disk is <code>kcore_volume</code> with <code>storage_class</code> ceph, and <code>kcore_ceph_cluster</code> creates the cluster.",
     "pricing.socketLabel": "CPU sockets",
     "pricing.socketUnit": "Physical CPU sockets, not cores.",
