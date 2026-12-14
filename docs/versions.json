@@ -1,6 +1,12 @@
 {
-  "latest": "1.0.0",
+  "latest": "1.0.1",
   "versions": [
+    {
+      "version": "1.0.1",
+      "schemaVersion": 88,
+      "iso": "kcoreos-1.0.1-x86_64-linux.iso",
+      "docsUrl": "https://kcorehypervisor.com/docs/1.0.1/"
+    },
     {
       "version": "1.0.0",
       "schemaVersion": 88,
